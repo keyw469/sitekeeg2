@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carrinho de Compras Geek</title>
+  <!-- Estilo CSS embutido no arquivo HTML -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box; 
+    } 
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+    .pad {
+      padding-top: 140px;
+    }
+    .cart-container {
+
+      width: 80%;
+      max-width: 900px;
+      margin: 20px auto;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .cart-title {
+      text-align: center;
+      font-size: 2rem;
+      color: #000000;
+      margin-bottom: 20px;
+    }
+
+    .cart-items {
+      margin-bottom: 20px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      margin-bottom: 15px;
+      background-color: #f9f9f9;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .item-image {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    .item-details {
+      flex: 1;
+      margin-left: 15px;
+    }
+
+    .item-name {
+      font-size: 1.2rem;
+      color: #333;
+    }
+
+    .item-price {
+      font-size: 1rem;
+      color: #666;
+    }
+
+    .item-quantity {
+      display: flex;
+      align-items: center;
+    }
+
+    .quantity-btn {
+      background-color: #9d92fc;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      border-radius: 5px;
+      margin: 0 5px;
+    }
+
+    .remove-item {
+      background-color: #ffaa3c;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      border-radius: 5px;
+    }
+
+    .remove-item:hover {
+      background-color: #ff4800;
+    }
+
+    .cart-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.2rem;
+      padding-top: 20px;
+      border-top: 1px solid #ddd;
+    }
+
+    .total {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .checkout-btn {
+      background-color: #6a00c0;;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1.1rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .checkout-btn:hover {
+      background-color: #50048f;;
+    }
+
+    /* Barra de pesquisa */
+    .navbar1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between; /* Ajuste aqui */
+      position: fixed;
+      top: 0; /* Para fixar no topo */
+      left: 0;
+      width: 100%; /* Para ocupar toda a largura */
+      background: white; /* Cor de fundo */
+      z-index: 1000; /* Para garantir que fique acima de outros elementos */
+      padding: 10px; /* Espaçamento interno */
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Sombra para destaque */
+    }
+
+    .search-container {
+      transition: all 0.3s ease;
+      width: 800px; /* Definindo a largura da barra de pesquisa */
+    }
+
+    .search-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(106, 0, 192, 0.3);
+    }
+
+    .search-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Navegação inferior */
+    .navbar2 {
+      position: fixed;
+      z-index: 9999;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #7e57c2;
+      padding: 8px 0;
+      box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .navegacao {
+      display: flex;
+      justify-content: space-around; 
+      align-items: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .navegacao figure {
+      margin: 0;
+      cursor: pointer;
+      color: white;
+      text-align: center;
+      width: 60px;
+      transition: background 0.3s, transform 0.3s;
+      padding: 6px 4px;
+      border-radius: 8px;
+    }
+
+    .navegacao figure:hover {
+      background: #9575cd;
+      transform: scale(1.1);
+    }
+
+    .navegacao img {
+      display: block;
+      margin: 0 auto;
+      width: 32px; 
+      height: 32px;
+      border-radius: 8px;
+    }
+
+    .navegacao figcaption {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #000000;
+      user-select: none;
+    }
+
+    /* Seções */
+    .section {
+      background: white;
+      margin: 10px;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .section h3 {
+      margin: 0 0 10px 0;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .opcoes {
+      display: flex;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .opcoes div {
+      flex: 1;
+      padding: 10px;
+    }
+
+    .opcoes p {
+      margin: 5px 0 0 0;
+      font-size: 13px;
+    }
+
+    .icon {
+      display: inline-block;
+      background: #ede7f6;   /* Roxo suave */
+      color: #9d92fc;        /* Roxo forte */
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 12px;
+      font-size: 18px;
+    }
+
+    /* Rodapé */
+    footer {
+      margin-top: 200px;
+      height: 270px;
+      background-color: #19002e;
+      text-align: center;
+    }
+
+    .redes-sociais {
+      color: white;
+      font-size: 12px;
+      display: block;
+      flex-flow: column;
+    }
+
+  </style>
+</head>
+<body class="bg-gray-50">
+    <nav class="navbar1">
+        <div class="logo">
+            <img src="keeg-logo.jpeg" width="250px" height="100px" />
+        </div>
+    </nav>
+
+    <nav class="navbar2">
+        <div class="navegacao">
+            <figure>
+                <a href="index.html">
+                    <img src="botao-de-inicio.png" alt="Início" />
+                </a>
+                <figcaption>Início</figcaption>
+            </figure>
+            <figure>
+                <a href="pag2.html">
+                    <img src="carrinho.png" alt="Carrinho" />
+                </a>
+                <figcaption>Carrinho</figcaption>
+            </figure>
+            <figure>
+                <a href="pag3.html">
+                    <img src="Chat.png" alt="Chat" />
+                </a>
+                <figcaption>Chat</figcaption>
+            </figure>
+            <figure>
+                <a href="pag4.html">
+                    <img src="config.png" alt="Configurações" />
+                </a>
+                <figcaption>Configurações</figcaption>
+            </figure>
+            <figure>
+                <a href="pag5.html">
+                    <img src="perfil.png" alt="Perfil" />
+                </a>
+                <figcaption>Perfil</figcaption>
+            </figure>
+        </div>
+    </nav>
+<div class="pad">
+  <div class="cart-container">
+    <h1 class="cart-title">Carrinho de Compras</h1>
+
+    <div class="cart-items">
+      <div class="cart-item">
+        <!-- Espaço para a imagem do produto -->
+        <img src="https://acdn-us.mitiendanube.com/stores/004/439/088/products/funko-pop-heroes-dc-super-heroes-batman-80th-anniversary-batman-01-super-sized-19-quot-img_97062_1-bb6083dfc90bd782b517136313635217-480-0.webp" alt="Produto 1" class="item-image" />
+        <div class="item-details">
+          <h3 class="item-name">Funko Pop! Batman</h3>
+          <p class="item-price">R$ 179,90</p>
+        </div>
+        <div class="item-quantity">
+          <button class="quantity-btn">-</button>
+          <span class="quantity">1</span>
+          <button class="quantity-btn">+</button>
+        </div>
+        <button class="remove-item">Remover</button>
+      </div>
+
+      <div class="cart-item">
+        <!-- Espaço para a imagem do produto -->
+        <img src="https://livrariascuritiba.vteximg.com.br/arquivos/ids/2158324-1000-1000/lv508267_1.jpg?v=638332248798200000" alt="Produto 2" class="item-image" />
+        <div class="item-details">
+          <h3 class="item-name"> Terra das Gemas </h3>
+          <p class="item-price">R$ 39,90</p>
+        </div>
+        <div class="item-quantity">
+          <button class="quantity-btn">-</button>
+          <span class="quantity">1</span>
+          <button class="quantity-btn">+</button>
+        </div>
+        <button class="remove-item">Remover</button>
+      </div>
+    </div>
+
+    <div class="cart-summary">
+      <p class="total">Total: <span>R$ 219,80</span></p>
+      <button class="checkout-btn">Finalizar Compra</button>
+    </div>
+  </div>
+  </div>
+
+     <footer>
+
+        <b style="color: white;">© Todos os direitos reservados</b>
+        <a class="redes-sociais" href="https://www.instagram.com/">Instagram</a>
+        <a class="redes-sociais" href="https://www.twitter.com/">Twitter</a>
+        <a class="redes-sociais" href="https://www.tiktok.com/">TikTok</a>
+        <a class="redes-sociais" href="https://www.youTube.com/">YouTube</a>
+        <a class="redes-sociais" href="https://www.telegram.com/">Telegram</a>
+        <a class="redes-sociais" href="https://www.linkedin.com/">LinkedIn</a>
+        <a class="redes-sociais" href="https://www.facebook.com/">Facebook</a>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const searchBtn = document.getElementById('searchBtn');
+            const suggestions = document.getElementById('suggestions');
+            const suggestionsList = document.getElementById('suggestionsList');
+            const searchResults = document.getElementById('searchResults');
+            const searchTerm = document.getElementById('searchTerm');
+            const resultsContainer = document.getElementById('resultsContainer');
+            const resultsList = document.getElementById('resultsList');
+
+            // Dados de exemplo (substitua pelos seus produtos/categorias)
+            const products = [
+                { name: "Placa de Vídeo RTX 4080", category: "Hardware", price: "R$ 7.999,00" },
+                { name: "Action Figure Darth Vader", category: "Colecionáveis", price: "R$ 349,00" },
+                { name: "Notebook Gamer Alienware", category: "Computadores", price: "R$ 12.499,00" },
+                { name: "Cosplay Naruto Shippuden", category: "Cosplay", price: "R$ 799,00" },
+                { name: "Controle PS5 Spider-Man Edition", category: "Games", price: "R$ 429,00" },
+                { name: "Teclado Mecânico RGB Gamer", category: "Periféricos", price: "R$ 459,00" },
+                { name: "Funko Pop Loki", category: "Colecionáveis", price: "R$ 129,00" },
+                { name: "Monitor Ultrawide 34'' Gamer", category: "Monitores", price: "R$ 2.599,00" },
+                { name: "Mouse Gamer Razer DeathAdder", category: "Periféricos", price: "R$ 299,00" },
+                { name: "Livro The Legend of Zelda - Hyrule Historia", category: "Livros", price: "R$ 
+ 189,00" }
+            ];
+
+            // Filtra os produtos conforme o usuário digita
+            function getSuggestions(query) {
+                if (!query) return [];
+                return products.filter(product => 
+                    product.name.toLowerCase().includes(query.toLowerCase()) || 
+                    product.category.toLowerCase().includes(query.toLowerCase())
+                );
+            }
+            
+            // Mostra as sugestões
+            function showSuggestions(suggestedProducts) {
+                if (suggestedProducts.length === 0) {
+                    suggestions.classList.add('hidden');
+                    return;
+                }
+                
+                suggestionsList.innerHTML = '';
+                suggestedProducts.forEach(product => {
+                    const suggestionItem = document.createElement('div');
+                    suggestionItem.className = 'p-3 hover:bg-gray-50 cursor-pointer flex justify-between items-center';
+                    suggestionItem.innerHTML = `
+                        <div>
+                            <div class="font-medium text-gray-800">${product.name}</div>
+                            <div class="text-sm text-gray-500">${product.category}</div>
+                        </div>
+                        <div class="text-primary-600 font-semibold">${product.price}</div>
+                    `;
+                    
+                    suggestionItem.addEventListener('click', function() {
+                        searchInput.value = product.name;
+                        performSearch(product.name);
+                    });
+                    
+                    suggestionsList.appendChild(suggestionItem);
+                });
+                
+                suggestions.classList.remove('hidden');
+            }
+            
+            // Realiza a pesquisa
+            function performSearch(query) {
+                if (!query.trim()) return;
+                
+                const results = getSuggestions(query);
+                
+                // Esconde as sugestões
+                suggestions.classList.add('hidden');
+                
+                // Mostra o termo pesquisado
+                searchTerm.textContent = query; // Corrigido para usar a variável
+                searchResults.classList.remove('hidden');
+                
+                // Mostra os resultados
+                resultsList.innerHTML = '';
+                
+                if (results.length === 0) {
+                    resultsList.innerHTML = `
+                        <div class="p-6 text-center">
+                            <i class="fas fa-search text-4xl text-gray-300 mb-3"></i>
+                            <h3 class="text-xl font-semibold text-gray-700 mb-1">Nenhum resultado encontrado</h3>
+                            <p class="text-gray-500">Tente alterar os termos da sua pesquisa</p>
+                        </div>
+                    `;
+                } else {
+                    results.forEach(product => {
+                        const resultItem = document.createElement('div');
+                        resultItem.className = 'p-4 highlight';
+                        resultItem.innerHTML = `
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-800">${product.name}</h4>
+                                    <span class="text-sm text-gray-500">${product.category}</span>
+                                </div>
+                                <span class="font-bold text-primary-600">${product.price}</span>
+                            </div>
+                            <div class="mt-3">
+                                <button class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-full text-sm transition-all">
+                                    Ver detalhes
+                                </button>
+                            </div>
+                        `;
+                        resultsList.appendChild(resultItem);
+                    });
+                }
+                
+                resultsContainer.classList.remove('hidden');
+                searchResults.classList.remove('hidden');
+                
+                // Rola a página para os resultados
+                document.querySelector('#resultsContainer').scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            // Event listeners
+            searchInput.addEventListener('input', function() {
+                searchResults.classList.add('hidden');
+                resultsContainer.classList.add('hidden');
+                
+                const query = this.value.trim();
+                if (query.length > 0) {
+                    showSuggestions(getSuggestions(query));
+                } else {
+                    suggestions.classList.add('hidden');
+                }
+            });
+            
+            searchBtn.addEventListener('click', function() {
+                performSearch(searchInput.value.trim());
+            });
+            
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch(this.value.trim());
+                }
+            });
+            
+            // Limpa os resultados ao clicar fora
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('#searchInput') && !e.target.closest('#suggestions')) {
+                    suggestions.classList.add('hidden');
+                }
+            });
+        });
+
+
+
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const carousel = document.querySelector('.carousel');
+            const slides = document.querySelectorAll('.carousel-slide');
+            const dots = document.querySelectorAll('.dot');
+            const prevBtn = document.querySelector('.absolute.left-0');
+            const nextBtn = document.querySelector('.absolute.right-0');
+            
+            let currentIndex = 0;
+            
+            // Função para atualizar o carrossel
+            function updateCarousel() {
+                // Remove a classe active de todos os slides e dots
+                slides.forEach(slide => slide.classList.remove('active'));
+                dots.forEach(dot => dot.classList.remove('active'));
+                
+                // Adiciona a classe active ao slide e dot atual
+                slides[currentIndex].classList.add('active');
+                dots[currentIndex].classList.add('active');
+                
+                // Move o carrossel para a posição correta
+                carousel.style.transform = `translateX(-${currentIndex * 100}%)`;
+            }
+            
+            // Event listeners para os botões
+            prevBtn.addEventListener('click', function() {
+                currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+                updateCarousel();
+            });
+            
+            nextBtn.addEventListener('click', function() {
+                currentIndex = (currentIndex + 1) % slides.length;
+                updateCarousel();
+            });
+            
+            // Event listeners para os dots
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', function() {
+                    currentIndex = index;
+                    updateCarousel();
+                });
+            });
+            
+            // Auto-play (opcional)
+            let autoPlayInterval = setInterval(() => {
+                currentIndex = (currentIndex + 1) % slides.length;
+                updateCarousel();
+            }, 5000);
+            
+            // Pausa o auto-play quando o mouse está sobre o carrossel
+            carousel.addEventListener('mouseenter', function() {
+                clearInterval(autoPlayInterval);
+            });
+            
+            // Retoma o auto-play quando o mouse sai do carrossel
+            carousel.addEventListener('mouseleave', function() {
+                autoPlayInterval = setInterval(() => {
+                    currentIndex = (currentIndex + 1) % slides.length;
+                    updateCarousel();
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>

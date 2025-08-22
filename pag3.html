@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chat com Vendedores</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 20px 10px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      color: #1a1a1a;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    .pad{
+        padding-top: 140px;
+        padding-bottom: 140px;
+    }
+    h1 {
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 10px;
+    }
+    #chat-container {
+      flex: 1;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    .message {
+      max-width: 75%;
+      padding: 10px 15px;
+      border-radius: 20px;
+      font-size: 1rem;
+      line-height: 1.3;
+      word-wrap: break-word;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+      display: inline-block;
+    }
+    .message.vendedor {
+      background-color: #c5eaff;
+      color: #111;
+      align-self: flex-start;
+      border-bottom-left-radius: 0;
+    }
+    .message.voce {
+      background-color: #c9c3ff;;
+      color: rgb(0, 0, 0);
+      align-self: flex-end;
+      border-bottom-right-radius: 0;
+    }
+    #input-container {
+      display: flex;
+      gap: 10px;
+    }
+    #input-message {
+      flex: 1;
+      font-size: 1rem;
+      padding: 10px 15px;
+      border-radius: 25px;
+      border: 1px solid #0011ff;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+    #input-message:focus {
+      border-color: #6a00c0;
+      box-shadow: 0 0 5px rgb(100, 1, 87);
+    }
+    #send-btn {
+      background-color: #6a00c0;
+      border: none;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 0 25px;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgb(100, 1, 87);
+      transition: background-color 0.3s ease;
+    }
+    #send-btn:hover {
+      background-color: #6a00c0;
+    }
+    /* Scrollbar estilizado para o container do chat */
+    #chat-container::-webkit-scrollbar {
+      width: 8px;
+    }
+    #chat-container::-webkit-scrollbar-thumb {
+      background-color: rgb(100, 1, 87);
+      border-radius: 4px; 
+    }
+
+    /* Barra de pesquisa */
+    .navbar1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between; /* Ajuste aqui */
+      position: fixed;
+      top: 0; /* Para fixar no topo */
+      left: 0;
+      width: 100%; /* Para ocupar toda a largura */
+      background: white; /* Cor de fundo */
+      z-index: 1000; /* Para garantir que fique acima de outros elementos */
+      padding: 10px; /* Espaçamento interno */
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Sombra para destaque */
+    }
+
+    .search-container {
+      transition: all 0.3s ease;
+      width: 800px; /* Definindo a largura da barra de pesquisa */
+    }
+
+    .search-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(106, 0, 192, 0.3);
+    }
+
+    .search-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Navegação inferior */
+    .navbar2 {
+      position: fixed;
+      z-index: 9999;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #7e57c2;
+      padding: 8px 0;
+      box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .navegacao {
+      display: flex;
+      justify-content: space-around; 
+      align-items: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .navegacao figure {
+      margin: 0;
+      cursor: pointer;
+      color: white;
+      text-align: center;
+      width: 60px;
+      transition: background 0.3s, transform 0.3s;
+      padding: 6px 4px;
+      border-radius: 8px;
+    }
+
+    .navegacao figure:hover {
+      background: #9575cd;
+      transform: scale(1.1);
+    }
+
+    .navegacao img {
+      display: block;
+      margin: 0 auto;
+      width: 32px; 
+      height: 32px;
+      border-radius: 8px;
+    }
+
+    .navegacao figcaption {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #000000;
+      user-select: none;
+    }
+
+    /* Seções */
+    .section {
+      background: white;
+      margin: 10px;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .section h3 {
+      margin: 0 0 10px 0;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .opcoes {
+      display: flex;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .opcoes div {
+      flex: 1;
+      padding: 10px;
+    }
+
+    .opcoes p {
+      margin: 5px 0 0 0;
+      font-size: 13px;
+    }
+
+    .icon {
+      display: inline-block;
+      background: #ede7f6;   /* Roxo suave */
+      color: #9d92fc;        /* Roxo forte */
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 12px;
+      font-size: 18px;
+    }
+
+    /* Rodapé */
+    footer {
+      margin-top: 200px;
+      height: 270px;
+      background-color: #19002e;
+      text-align: center;
+    }
+
+    .redes-sociais {
+      color: white;
+      font-size: 12px;
+      display: block;
+      flex-flow: column;
+    }
+/* Responsividade geral */
+@media (max-width: 650px) {
+  body {
+    padding: 15px 8px;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .pad {
+    padding-top: 120px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  #chat-container {
+    padding: 10px;
+    max-height: 60vh;
+    gap: 8px;
+  }
+
+  .message {
+    max-width: 90%;
+    font-size: 0.9rem;
+    padding: 8px 12px;
+  }
+
+  #input-message {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+  }
+
+  #send-btn {
+    font-size: 1rem;
+    padding: 0 20px;
+  }
+
+  /* Barra de pesquisa - deixar responsiva */
+  .search-container {
+    width: 100% !important;
+    max-width: 100%;
+  }
+
+  /* Navbar inferior e navegação */
+  .navegacao {
+    max-width: 100%;
+    padding: 0 10px;
+  }
+
+  .navegacao figure {
+    width: 48px;
+    padding: 4px 2px;
+  }
+
+  .navegacao img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .navegacao figcaption {
+    font-size: 10px;
+  }
+
+  /* Footer ajustado */
+  footer {
+    margin-top: 100px;
+    height: auto;
+    padding: 20px 10px;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <body class="bg-gray-50">
+    <nav class="navbar1">
+        <div class="logo">
+            <img src="keeg-logo.jpeg" width="250px" height="100px">
+        </div>
+        
+    </nav>
+    
+    <nav class="navbar2">
+        <div class="navegacao">
+            <figure>
+                <a href="index.html"">
+                    <img src="botao-de-inicio.png" alt="Início">
+                </a>
+                <figcaption>Início</figcaption>
+            </figure>
+            <figure>
+                <a href="pag2.html"">
+                    <img src="carrinho.png" alt="Carrinho">
+                </a>
+                <figcaption>Carrinho</figcaption>
+            </figure>
+            <figure>
+                <a href="pag3.html">
+                    <img src="Chat.png" alt="Chat">
+                </a>
+                <figcaption>Chat</figcaption>
+            </figure>
+            <figure>
+                <a href="pag4.html">
+                    <img src="config.png" alt="Configurações">
+                </a>
+                <figcaption>Configurações</figcaption>
+            </figure>
+            <figure>
+                <a href="pag5.html">
+                    <img src="perfil.png" alt="Perfil">
+                </a>
+                <figcaption>Perfil</figcaption>
+            </figure>
+        </div>
+    </nav>
+
+<div class="pad">
+  <h1>Chat com o Vendedor</h1>
+
+  <div id="chat-container" aria-live="polite" aria-relevant="additions" role="log">
+    <!-- Mensagens aparecerão aqui -->
+  </div>
+
+  <form id="chat-form" autocomplete="off" aria-label="Enviar mensagem para o vendedor">
+    <div id="input-container">
+      <input type="text" id="input-message" placeholder="Digite sua mensagem..." required aria-required="true" />
+      <button type="submit" id="send-btn" aria-label="Enviar mensagem">Enviar</button>
+    </div>
+  </form>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const searchBtn = document.getElementById('searchBtn');
+            const suggestions = document.getElementById('suggestions');
+            const suggestionsList = document.getElementById('suggestionsList');
+            const searchResults = document.getElementById('searchResults');
+            const searchTerm = document.getElementById('searchTerm');
+            const resultsContainer = document.getElementById('resultsContainer');
+            const resultsList = document.getElementById('resultsList');
+            
+            // Dados de exemplo (substitua pelos seus produtos/categorias)
+            const products = [
+                { name: "Placa de Vídeo RTX 4080", category: "Hardware", price: "R$ 7.999,00" },
+                { name: "Action Figure Darth Vader", category: "Colecionáveis", price: "R$ 349,00" },
+                { name: "Notebook Gamer Alienware", category: "Computadores", price: "R$ 12.499,00" },
+                { name: "Cosplay Naruto Shippuden", category: "Cosplay", price: "R$ 799,00" },
+                { name: "Controle PS5 Spider-Man Edition", category: "Games", price: "R$ 429,00" },
+                { name: "Teclado Mecânico RGB Gamer", category: "Periféricos", price: "R$ 459,00" },
+                { name: "Funko Pop Loki", category: "Colecionáveis", price: "R$ 129,00" },
+                { name: "Monitor Ultrawide 34'' Gamer", category: "Monitores", price: "R$ 2.599,00" },
+                { name: "Mouse Gamer Razer DeathAdder", category: "Periféricos", price: "R$ 299,00" },
+                { name: "Livro The Legend of Zelda - Hyrule Historia", category: "Livros", price: "R$ 189,00" }
+            ];
+
+            // Filtra os produtos conforme o usuário digita
+            function getSuggestions(query) {
+                if (!query) return [];
+                return products.filter(product => 
+                    product.name.toLowerCase().includes(query.toLowerCase()) || 
+                    product.category.toLowerCase().includes(query.toLowerCase())
+                );
+            }
+            
+            // Mostra as sugestões
+            function showSuggestions(suggestedProducts) {
+                if (suggestedProducts.length === 0) {
+                    suggestions.classList.add('hidden');
+                    return;
+                }
+                
+                suggestionsList.innerHTML = '';
+                suggestedProducts.forEach(product => {
+                    const suggestionItem = document.createElement('div');
+                    suggestionItem.className = 'p-3 hover:bg-gray-50 cursor-pointer flex justify-between items-center';
+                    suggestionItem.innerHTML = `
+                        <div>
+                            <div class="font-medium text-gray-800">${product.name}</div>
+                            <div class="text-sm text-gray-500">${product.category}</div>
+                        </div>
+                        <div class="text-primary-600 font-semibold">${product.price}</div>
+                    `;
+                    
+                    suggestionItem.addEventListener('click', function() {
+                        searchInput.value = product.name;
+                        performSearch(product.name);
+                    });
+                    
+                    suggestionsList.appendChild(suggestionItem);
+                });
+                
+                suggestions.classList.remove('hidden');
+            }
+            
+            // Realiza a pesquisa
+            function performSearch(query) {
+                if (!query.trim()) return;
+                
+                const results = getSuggestions(query);
+                
+                // Esconde as sugestões
+                suggestions.classList.add('hidden');
+                
+                // Mostra o termo pesquisado
+                searchTerm.textContent = query; // Corrigido para usar a variável
+                searchResults.classList.remove('hidden');
+                
+                // Mostra os resultados
+                resultsList.innerHTML = '';
+                
+                if (results.length === 0) {
+                    resultsList.innerHTML = `
+                        <div class="p-6 text-center">
+                            <i class="fas fa-search text-4xl text-gray-300 mb-3"></i>
+                            <h3 class="text-xl font-semibold text-gray-700 mb-1">Nenhum resultado encontrado</h3>
+                            <p class="text-gray-500">Tente alterar os termos da sua pesquisa</p>
+                        </div>
+                    `;
+                } else {
+                    results.forEach(product => {
+                        const resultItem = document.createElement('div');
+                        resultItem.className = 'p-4 highlight';
+                        resultItem.innerHTML = `
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-800">${product.name}</h4>
+                                    <span class="text-sm text-gray-500">${product.category}</span>
+                                </div>
+                                <span class="font-bold text-primary-600">${product.price}</span>
+                            </div>
+                            <div class="mt-3">
+                                <button class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-full text-sm transition-all">
+                                    Ver detalhes
+                                </button>
+                            </div>
+                        `;
+                        resultsList.appendChild(resultItem);
+                    });
+                }
+                
+                resultsContainer.classList.remove('hidden');
+                searchResults.classList.remove('hidden');
+                
+                // Rola a página para os resultados
+                document.querySelector('#resultsContainer').scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            // Event listeners
+            searchInput.addEventListener('input', function() {
+                searchResults.classList.add('hidden');
+                resultsContainer.classList.add('hidden');
+                
+                const query = this.value.trim();
+                if (query.length > 0) {
+                    showSuggestions(getSuggestions(query));
+                } else {
+                    suggestions.classList.add('hidden');
+                }
+            });
+            
+            searchBtn.addEventListener('click', function() {
+                performSearch(searchInput.value.trim());
+            });
+            
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch(this.value.trim());
+                }
+            });
+            
+            // Limpa os resultados ao clicar fora
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('#searchInput') && !e.target.closest('#suggestions')) {
+                    suggestions.classList.add('hidden');
+                }
+            });
+        });
+
+
+
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const carousel = document.querySelector('.carousel');
+            const slides = document.querySelectorAll('.carousel-slide');
+            const dots = document.querySelectorAll('.dot');
+            const prevBtn = document.querySelector('.absolute.left-0');
+            const nextBtn = document.querySelector('.absolute.right-0');
+            
+            let currentIndex = 0;
+            
+            // Função para atualizar o carrossel
+            function updateCarousel() {
+                // Remove a classe active de todos os slides e dots
+                slides.forEach(slide => slide.classList.remove('active'));
+                dots.forEach(dot => dot.classList.remove('active'));
+                
+                // Adiciona a classe active ao slide e dot atual
+                slides[currentIndex].classList.add('active');
+                dots[currentIndex].classList.add('active');
+                
+                // Move o carrossel para a posição correta
+                carousel.style.transform = `translateX(-${currentIndex * 100}%)`;
+            }
+            
+            // Event listeners para os botões
+            prevBtn.addEventListener('click', function() {
+                currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+                updateCarousel();
+            });
+            
+            nextBtn.addEventListener('click', function() {
+                currentIndex = (currentIndex + 1) % slides.length;
+                updateCarousel();
+            });
+            
+            // Event listeners para os dots
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', function() {
+                    currentIndex = index;
+                    updateCarousel();
+                });
+            });
+            
+            // Auto-play (opcional)
+            let autoPlayInterval = setInterval(() => {
+                currentIndex = (currentIndex + 1) % slides.length;
+                updateCarousel();
+            }, 5000);
+            
+            // Pausa o auto-play quando o mouse está sobre o carrossel
+            carousel.addEventListener('mouseenter', function() {
+                clearInterval(autoPlayInterval);
+            });
+            
+            // Retoma o auto-play quando o mouse sai do carrossel
+            carousel.addEventListener('mouseleave', function() {
+                autoPlayInterval = setInterval(() => {
+                    currentIndex = (currentIndex + 1) % slides.length;
+                    updateCarousel();
+                }, 5000);
+            });
+        });
+    const chatContainer = document.getElementById('chat-container');
+    const chatForm = document.getElementById('chat-form');
+    const inputMessage = document.getElementById('input-message');
+
+    function scrollToBottom() {
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    function addMessage(text, sender) {
+      const msgDiv = document.createElement('div');
+      msgDiv.classList.add('message');
+      msgDiv.classList.add(sender);
+      msgDiv.textContent = text;
+      chatContainer.appendChild(msgDiv);
+      scrollToBottom();
+    }
+
+    // Simula resposta do vendedor com delay
+    function vendedorResponde() {
+      const respostas = [
+        "Olá! Como posso ajudar você hoje?",
+        "Temos esse produto em estoque, posso enviar mais informações.",
+        "Posso confirmar o prazo de entrega para você.",
+        "Obrigado pelo contato! Qualquer dúvida, estou à disposição.",
+        "Esse item está em promoção essa semana!",
+        "Posso ajudar com formas de pagamento também."
+      ];
+      const resposta = respostas[Math.floor(Math.random() * respostas.length)];
+      setTimeout(() => {
+        addMessage(resposta, 'vendedor');
+      }, 1500);
+    }
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const msg = inputMessage.value.trim();
+      if (!msg) return;
+
+      addMessage(msg, 'voce');
+      inputMessage.value = '';
+      inputMessage.focus();
+
+      // Simula resposta vendedor
+      vendedorResponde();
+    });
+
+    // Mensagem de boas-vindas
+    addMessage("Olá! Bem-vindo ao chat. Como posso ajudar você?", "vendedor");
+  </script>
+</div>
+</body>
+</html>

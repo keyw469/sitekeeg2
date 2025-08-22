@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurações </title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    /* Cabeçalho */
+    header {
+      background: linear-gradient(90deg, #7e57c2, #9f86ca);
+      color: white;
+      padding: 15px;
+      padding-top: 140px;
+      padding-bottom: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .perfil {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .foto img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%; /* Foto redonda */
+      object-fit: cover; /* Para ajustar a imagem no espaço */
+    }
+
+    .perfil-info h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .tag {
+      font-size: 12px;
+      background: white;
+      color: #9d92fc;
+      padding: 2px 6px;
+      border-radius: 8px;
+      margin-left: 5px;
+    }
+
+    .btn-vender {
+      background: white;
+      color: #9d92fc;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Barra de pesquisa */
+    .navbar1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between; /* Ajuste aqui */
+      position: fixed;
+      top: 0; /* Para fixar no topo */
+      left: 0;
+      width: 100%; /* Para ocupar toda a largura */
+      background: white; /* Cor de fundo */
+      z-index: 1000; /* Para garantir que fique acima de outros elementos */
+      padding: 10px; /* Espaçamento interno */
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Sombra para destaque */
+    }
+
+    .search-container {
+      transition: all 0.3s ease;
+      width: 800px; /* Definindo a largura da barra de pesquisa */
+    }
+
+    .search-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(106, 0, 192, 0.3);
+    }
+
+    .search-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Navegação inferior */
+    .navbar2 {
+      position: fixed;
+      z-index: 9999;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #7e57c2;
+      padding: 8px 0;
+      box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .navegacao {
+      display: flex;
+      justify-content: space-around; 
+      align-items: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .navegacao figure {
+      margin: 0;
+      cursor: pointer;
+      color: white;
+      text-align: center;
+      width: 60px;
+      transition: background 0.3s, transform 0.3s;
+      padding: 6px 4px;
+      border-radius: 8px;
+    }
+
+    .navegacao figure:hover {
+      background: #9575cd;
+      transform: scale(1.1);
+    }
+
+    .navegacao img {
+      display: block;
+      margin: 0 auto;
+      width: 32px; 
+      height: 32px;
+      border-radius: 8px;
+    }
+
+    .navegacao figcaption {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #000000;
+      user-select: none;
+    }
+
+    /* Seções */
+    .section {
+      background: white;
+      margin: 10px;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .section h3 {
+      margin: 0 0 10px 0;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .opcoes {
+      display: flex;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .opcoes div {
+      flex: 1;
+      padding: 10px;
+    }
+
+    .opcoes p {
+      margin: 5px 0 0 0;
+      font-size: 13px;
+    }
+
+    .icon {
+      display: inline-block;
+      background: #ede7f6;   /* Roxo suave */
+      color: #9d92fc;        /* Roxo forte */
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 12px;
+      font-size: 18px;
+    }
+
+    /* Rodapé */
+    footer {
+      margin-top: 200px;
+      height: 270px;
+      background-color: #19002e;
+      text-align: center;
+    }
+
+    .redes-sociais {
+      color: white;
+      font-size: 12px;
+      display: block;
+      flex-flow: column;
+    }
+  .pad{
+        padding-top: 140px;
+    }
+    .settings-container {
+      width: 100%;
+      max-width: 800px;
+      margin: 20px auto;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+    }
+
+    .settings-header {
+      background-color: #9d92fc;;
+      color: #ffffff;
+      padding: 15px;
+      border-radius: 8px 8px 0 0;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+
+    .settings-section {
+      margin-top: 20px;
+      padding: 15px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .settings-section:last-child {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .section-description {
+      font-size: 1rem;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      border-radius: 5px;
+      background-color: #f9f9f9;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .option:hover {
+      background-color: #f1f1f1;
+    }
+
+    .option-label {
+      font-size: 1rem;
+      color: #333;
+    }
+
+    .option-switch {
+      display: flex;
+      align-items: center;
+    }
+
+    .switch-input {
+      width: 40px;
+      height: 20px;
+      background-color: #ddd;
+      border-radius: 20px;
+      position: relative;
+      transition: background-color 0.3s;
+    }
+
+    .switch-input input {
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      cursor: pointer;
+    }
+
+    .switch-input .slider {
+      width: 18px;
+      height: 18px;
+      background-color: white;
+      border-radius: 50%;
+      position: absolute;
+      top: 1px;
+      left: 1px;
+      transition: transform 0.3s;
+    }
+
+    .switch-input input:checked + .slider {
+      transform: translateX(20px);
+    }
+
+    .save-btn {
+      background-color: #6a00c0;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1.1rem;
+      border-radius: 25px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .save-btn:hover {
+      background-color: #50048f;
+    }
+    @media (max-width: 768px) {
+  /* Navbar superior */
+  .navbar1 .logo img {
+    width: 150px;
+    height: auto;
+  }
+
+  /* Ajustar a largura da barra de pesquisa */
+  .search-container {
+    width: 100% !important;
+  }
+
+  /* Container de configurações */
+  .settings-container {
+    width: 95%;
+    padding: 10px;
+    margin: 10px auto;
+  }
+
+  /* Ajustar opções para empilhar na vertical */
+  .option {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .option-switch {
+    margin-top: 8px;
+  }
+
+  /* Navbar inferior */
+  .navegacao {
+    max-width: 100%;
+    padding: 0 10px;
+  }
+
+  .navegacao figure {
+    width: 40px;
+    padding: 4px;
+  }
+
+  .navegacao img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .navegacao figcaption {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  header {
+    padding-top: 100px; /* reduzir o padding-top no header */
+  }
+
+  .foto img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .perfil-info h2 {
+    font-size: 14px;
+  }
+}
+  </style>
+</head>
+<body class="bg-gray-50">
+    <nav class="navbar1">
+        <div class="logo">
+            <img src="keeg-logo.jpeg" width="250px" height="100px">
+        </div>
+    </nav>
+    
+    <nav class="navbar2">
+        <div class="navegacao">
+            <figure>
+                <a href="index.html"">
+                    <img src="botao-de-inicio.png" alt="Início">
+                </a>
+                <figcaption>Início</figcaption>
+            </figure>
+            <figure>
+                <a href="pag2.html"">
+                    <img src="carrinho.png" alt="Carrinho">
+                </a>
+                <figcaption>Carrinho</figcaption>
+            </figure>
+            <figure>
+                <a href="pag3.html">
+                    <img src="Chat.png" alt="Chat">
+                </a>
+                <figcaption>Chat</figcaption>
+            </figure>
+            <figure>
+                <a href="pag4.html">
+                    <img src="config.png" alt="Configurações">
+                </a>
+                <figcaption>Configurações</figcaption>
+            </figure>
+            <figure>
+                <a href="pag5.html">
+                    <img src="perfil.png" alt="Perfil">
+                </a>
+                <figcaption>Perfil</figcaption>
+            </figure>
+        </div>
+    </nav>
+
+    <div id="suggestions" class="absolute bg-white w-full max-w-2xl mx-auto rounded-lg shadow-lg mt-2 z-50 hidden">
+        <div id="suggestionsList"></div>
+    </div>
+
+<div class="pad">
+  <div class="settings-container">
+    <div class="settings-header">
+      Configurações da Conta
+    </div>
+
+    <div class="settings-section">
+      <div class="section-title">Perfil</div>
+      <div class="section-description">Atualize suas informações pessoais, como nome, e-mail e foto de perfil.</div>
+      <div class="option">
+        <div class="option-label">Nome</div>
+        <div class="option-value">Rodrigo Alves</div>
+      </div>
+      <div class="option">
+        <div class="option-label">E-mail</div>
+        <div class="option-value">RodrigoAlves@gmail.com</div>
+      </div>
+      <div class="option">
+        <div class="option-label">Foto de Perfil</div>
+        <button class="save-btn">Alterar Foto</button>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="section-title">Notificações</div>
+      <div class="section-description">Gerencie as notificações que você recebe da plataforma.</div>
+      <div class="option">
+        <div class="option-label">Receber notificações de vendas</div>
+        <div class="option-switch">
+          <label class="switch-input">
+            <input type="checkbox">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="option">
+        <div class="option-label">Receber e-mails promocionais</div>
+        <div class="option-switch">
+          <label class="switch-input">
+            <input type="checkbox" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="section-title">Segurança</div>
+      <div class="section-description">Ajuste suas configurações de segurança, como senha e autenticação de dois fatores.</div>
+      <div class="option">
+        <div class="option-label">Alterar Senha</div>
+        <button class="save-btn">Alterar Senha</button>
+      </div>
+      <div class="option">
+        <div class="option-label">Autenticação de 2 Fatores</div>
+        <div class="option-switch">
+          <label class="switch-input">
+            <input type="checkbox" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <button class="save-btn">Salvar Alterações</button>
+    </div>
+  </div>
+</div>
+
+
+     <footer>
+
+        <b style="color: white;">© Todos os direitos reservados</b>
+        <a class="redes-sociais" href="https://www.instagram.com/">Instagram</a>
+        <a class="redes-sociais" href="https://www.twitter.com/">Twitter</a>
+        <a class="redes-sociais" href="https://www.tiktok.com/">TikTok</a>
+        <a class="redes-sociais" href="https://www.youTube.com/">YouTube</a>
+        <a class="redes-sociais" href="https://www.telegram.com/">Telegram</a>
+        <a class="redes-sociais" href="https://www.linkedin.com/">LinkedIn</a>
+        <a class="redes-sociais" href="https://www.facebook.com/">Facebook</a>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const searchBtn = document.getElementById('searchBtn');
+            const suggestions = document.getElementById('suggestions');
+            const suggestionsList = document.getElementById('suggestionsList');
+            const searchResults = document.getElementById('searchResults');
+            const searchTerm = document.getElementById('searchTerm');
+            const resultsContainer = document.getElementById('resultsContainer');
+            const resultsList = document.getElementById('resultsList');
+            
+            // Dados de exemplo (substitua pelos seus produtos/categorias)
+            const products = [
+                { name: "Placa de Vídeo RTX 4080", category: "Hardware", price: "R$ 7.999,00" },
+                { name: "Action Figure Darth Vader", category: "Colecionáveis", price: "R$ 349,00" },
+                { name: "Notebook Gamer Alienware", category: "Computadores", price: "R$ 12.499,00" },
+                { name: "Cosplay Naruto Shippuden", category: "Cosplay", price: "R$ 799,00" },
+                { name: "Controle PS5 Spider-Man Edition", category: "Games", price: "R$ 429,00" },
+                { name: "Teclado Mecânico RGB Gamer", category: "Periféricos", price: "R$ 459,00" },
+                { name: "Funko Pop Loki", category: "Colecionáveis", price: "R$ 129,00" },
+                { name: "Monitor Ultrawide 34'' Gamer", category: "Monitores", price: "R$ 2.599,00" },
+                { name: "Mouse Gamer Razer DeathAdder", category: "Periféricos", price: "R$ 299,00" },
+                { name: "Livro The Legend of Zelda - Hyrule Historia", category: "Livros", price: "R$ 189,00" }
+            ];
+
+            // Filtra os produtos conforme o usuário digita
+            function getSuggestions(query) {
+                if (!query) return [];
+                return products.filter(product => 
+                    product.name.toLowerCase().includes(query.toLowerCase()) || 
+                    product.category.toLowerCase().includes(query.toLowerCase())
+                );
+            }
+            
+            // Mostra as sugestões
+            function showSuggestions(suggestedProducts) {
+                if (suggestedProducts.length === 0) {
+                    suggestions.classList.add('hidden');
+                    return;
+                }
+                
+                suggestionsList.innerHTML = '';
+                suggestedProducts.forEach(product => {
+                    const suggestionItem = document.createElement('div');
+                    suggestionItem.className = 'p-3 hover:bg-gray-50 cursor-pointer flex justify-between items-center';
+                    suggestionItem.innerHTML = `
+                        <div>
+                            <div class="font-medium text-gray-800">${product.name}</div>
+                            <div class="text-sm text-gray-500">${product.category}</div>
+                        </div>
+                        <div class="text-primary-600 font-semibold">${product.price}</div>
+                    `;
+                    
+                    suggestionItem.addEventListener('click', function() {
+                        searchInput.value = product.name;
+                        performSearch(product.name);
+                    });
+                    
+                    suggestionsList.appendChild(suggestionItem);
+                });
+                
+                suggestions.classList.remove('hidden');
+            }
+            
+            // Realiza a pesquisa
+            function performSearch(query) {
+                if (!query.trim()) return;
+                
+                const results = getSuggestions(query);
+                
+                // Esconde as sugestões
+                suggestions.classList.add('hidden');
+                
+                // Mostra o termo pesquisado
+                searchTerm.textContent = query; // Corrigido para usar a variável
+                searchResults.classList.remove('hidden');
+                
+                // Mostra os resultados
+                resultsList.innerHTML = '';
+                
+                if (results.length === 0) {
+                    resultsList.innerHTML = `
+                        <div class="p-6 text-center">
+                            <i class="fas fa-search text-4xl text-gray-300 mb-3"></i>
+                            <h3 class="text-xl font-semibold text-gray-700 mb-1">Nenhum resultado encontrado</h3>
+                            <p class="text-gray-500">Tente alterar os termos da sua pesquisa</p>
+                        </div>
+                    `;
+                } else {
+                    results.forEach(product => {
+                        const resultItem = document.createElement('div');
+                        resultItem.className = 'p-4 highlight';
+                        resultItem.innerHTML = `
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-800">${product.name}</h4>
+                                    <span class="text-sm text-gray-500">${product.category}</span>
+                                </div>
+                                <span class="font-bold text-primary-600">${product.price}</span>
+                            </div>
+                            <div class="mt-3">
+                                <button class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-full text-sm transition-all">
+                                    Ver detalhes
+                                </button>
+                            </div>
+                        `;
+                        resultsList.appendChild(resultItem);
+                    });
+                }
+                
+                resultsContainer.classList.remove('hidden');
+                searchResults.classList.remove('hidden');
+                
+                // Rola a página para os resultados
+                document.querySelector('#resultsContainer').scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            // Event listeners
+            searchInput.addEventListener('input', function() {
+                searchResults.classList.add('hidden');
+                resultsContainer.classList.add('hidden');
+                
+                const query = this.value.trim();
+                if (query.length > 0) {
+                    showSuggestions(getSuggestions(query));
+                } else {
+                    suggestions.classList.add('hidden');
+                }
+            });
+            
+            searchBtn.addEventListener('click', function() {
+                performSearch(searchInput.value.trim());
+            });
+            
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch(this.value.trim());
+                }
+            });
+            
+            // Limpa os resultados ao clicar fora
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('#searchInput') && !e.target.closest('#suggestions')) {
+                    suggestions.classList.add('hidden');
+                }
+            });
+        });
+
+
+
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const carousel = document.querySelector('.carousel');
+            const slides = document.querySelectorAll('.carousel-slide');
+            const dots = document.querySelectorAll('.dot');
+            const prevBtn = document.querySelector('.absolute.left-0');
+            const nextBtn = document.querySelector('.absolute.right-0');
+            
+            let currentIndex = 0;
+            
+            // Função para atualizar o carrossel
+            function updateCarousel() {
+                // Remove a classe active de todos os slides e dots
+                slides.forEach(slide => slide.classList.remove('active'));
+                dots.forEach(dot => dot.classList.remove('active'));
+                
+                // Adiciona a classe active ao slide e dot atual
+                slides[currentIndex].classList.add('active');
+                dots[currentIndex].classList.add('active');
+                
+                // Move o carrossel para a posição correta
+                carousel.style.transform = `translateX(-${currentIndex * 100}%)`;
+            }
+            
+            // Event listeners para os botões
+            prevBtn.addEventListener('click', function() {
+                currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+                updateCarousel();
+            });
+            
+            nextBtn.addEventListener('click', function() {
+                currentIndex = (currentIndex + 1) % slides.length;
+                updateCarousel();
+            });
+            
+            // Event listeners para os dots
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', function() {
+                    currentIndex = index;
+                    updateCarousel();
+                });
+            });
+            
+            // Auto-play (opcional)
+            let autoPlayInterval = setInterval(() => {
+                currentIndex = (currentIndex + 1) % slides.length;
+                updateCarousel();
+            }, 5000);
+            
+            // Pausa o auto-play quando o mouse está sobre o carrossel
+            carousel.addEventListener('mouseenter', function() {
+                clearInterval(autoPlayInterval);
+            });
+            
+            // Retoma o auto-play quando o mouse sai do carrossel
+            carousel.addEventListener('mouseleave', function() {
+                autoPlayInterval = setInterval(() => {
+                    currentIndex = (currentIndex + 1) % slides.length;
+                    updateCarousel();
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>
